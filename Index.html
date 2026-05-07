@@ -1,0 +1,196 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMN Portal</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#0a0a0a;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:420px;
+    background:#111;
+    border:2px solid #00ff88;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 0 25px rgba(0,255,136,0.25);
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.logo h1{
+    color:#00ff88;
+    font-size:28px;
+}
+
+.logo p{
+    opacity:0.7;
+    margin-top:5px;
+}
+
+.tabs{
+    display:flex;
+    margin-bottom:20px;
+}
+
+.tabs button{
+    flex:1;
+    padding:12px;
+    border:none;
+    cursor:pointer;
+    background:#1b1b1b;
+    color:white;
+    font-weight:bold;
+    transition:0.2s;
+}
+
+.tabs button.active{
+    background:#00ff88;
+    color:black;
+}
+
+.form{
+    display:none;
+}
+
+.form.active{
+    display:block;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    background:#1f1f1f;
+    color:white;
+}
+
+button.submit{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#00ff88;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.about{
+    margin-top:25px;
+    padding-top:20px;
+    border-top:1px solid #333;
+}
+
+.about h2{
+    color:#00ff88;
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+.about p{
+    line-height:1.5;
+    opacity:0.85;
+    font-size:14px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    font-size:12px;
+    opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        <h1>UNITED MELON NATIONS</h1>
+        <p>Official Citizen Portal</p>
+    </div>
+
+    <div class="tabs">
+        <button class="active" onclick="showForm('login')">Login</button>
+        <button onclick="showForm('register')">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login" class="form active">
+        <input type="text" placeholder="Citizen ID">
+        <input type="password" placeholder="Password">
+        <button class="submit">Login</button>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="register" class="form">
+        <input type="text" placeholder="Full Name">
+        <input type="date">
+        <input type="text" placeholder="Nationality">
+        <input type="password" placeholder="Create Password">
+        <button class="submit">Register</button>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="about">
+        <h2>About UMN</h2>
+        <p>
+            The United Melon Nations (UMN) is a fictional digital nation
+            focused on unity, growth, innovation, and strength.
+            This portal allows citizens to register, verify identity,
+            and access official UMN services online.
+        </p>
+    </div>
+
+    <div class="footer">
+        Unity • Growth • Strength
+    </div>
+
+</div>
+
+<script>
+function showForm(formId){
+
+    document.querySelectorAll('.form').forEach(form=>{
+        form.classList.remove('active');
+    });
+
+    document.getElementById(formId).classList.add('active');
+
+    document.querySelectorAll('.tabs button').forEach(btn=>{
+        btn.classList.remove('active');
+    });
+
+    event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
+```
